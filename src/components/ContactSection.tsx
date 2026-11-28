@@ -1,9 +1,12 @@
 import { FormEvent, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Globe2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '../data/portfolioData';
+import Magnetic from './ui/Magnetic';
+import Reveal from './ui/Reveal';
+import SpotlightCard from './ui/SpotlightCard';
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState('Web or Mobile Application');
@@ -11,13 +14,13 @@ export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (kind: 'email' | 'phone', value: string) => {
     try {
-      await navigator.clipboard.writeText(PORTFOLIO_PROFILE.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      await navigator.clipboard.writeText(value);
+      setCopied(kind);
+      window.setTimeout(() => setCopied(null), 2400);
     } catch {
-      setCopied(false);
+      setCopied(null);
     }
   };
 
@@ -32,56 +35,124 @@ export default function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="bg-[#FFFFFF] border-t border-[#E4E4E7]">
+    <footer
+      id="contact"
+      className="bg-surface/45 backdrop-blur-md border-t border-border theme-surface-transition"
+    >
       <div className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#09090B] text-balance">
-                Let&apos;s build software grounded in real sales &amp; operations.
+              <p className="font-mono text-xs font-medium text-primary-hover">
+                Direct Contact
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-[-0.03em] text-text text-balance">
+                Let&apos;s build software grounded in{' '}
+                <span className="text-brand-gradient">real sales &amp; operations.</span>
               </h2>
-              <p className="text-base text-[#52525B] leading-relaxed">
+              <p className="text-base text-text-muted leading-relaxed">
                 Available for full-stack web engineering, Flutter business &amp; ERP apps, local AI
-                automation systems, and customer-focused business software.
+                automation systems, and customer-focused software.
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
-              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
-                  <a
-                    href={`mailto:${PORTFOLIO_PROFILE.email}`}
-                    className="text-sm font-medium text-[#09090B] hover:text-[#2563EB] truncate"
-                  >
-                    {PORTFOLIO_PROFILE.email}
-                  </a>
+              <SpotlightCard className="rounded-2xl p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Mail className="w-4 h-4 text-primary-hover shrink-0" />
+                    <a
+                      href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                      className="text-sm font-medium text-text hover:text-primary-hover transition-colors truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                    >
+                      {PORTFOLIO_PROFILE.email}
+                    </a>
+                  </div>
+                  <Magnetic strength={0.16}>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('email', PORTFOLIO_PROFILE.email)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-text bg-surface-2 border border-border hover:border-primary/45 hover:text-primary-hover rounded-lg transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {copied === 'email' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-success" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </Magnetic>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#09090B] bg-[#FFFFFF] border border-[#E4E4E7] hover:border-[#A1A1AA] rounded-md transition-colors shrink-0 cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#2563EB]" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              </SpotlightCard>
 
-              <div className="flex flex-wrap items-center gap-6 pt-2 text-sm">
+              <SpotlightCard className="rounded-2xl p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Phone className="w-4 h-4 text-accent shrink-0" />
+                    <a
+                      href={`tel:${PORTFOLIO_PROFILE.phone}`}
+                      className="text-sm font-medium text-text hover:text-primary-hover transition-colors font-mono tabular-nums truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                    >
+                      {PORTFOLIO_PROFILE.phone}
+                    </a>
+                  </div>
+                  <Magnetic strength={0.16}>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('phone', PORTFOLIO_PROFILE.phone)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-text bg-surface-2 border border-border hover:border-primary/45 hover:text-primary-hover rounded-lg transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {copied === 'phone' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-success" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </Magnetic>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="rounded-2xl p-4">
+                <div className="space-y-2 text-xs text-text-muted">
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="w-4 h-4 text-primary-hover shrink-0" />
+                    <span className="font-medium text-text">
+                      {PORTFOLIO_PROFILE.location}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Globe2 className="w-4 h-4 text-accent shrink-0" />
+                    <span>{PORTFOLIO_PROFILE.languages.join(' · ')}</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+
+              <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">
+                <a
+                  href={`https://${PORTFOLIO_PROFILE.site}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-text hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                >
+                  <span>{PORTFOLIO_PROFILE.site}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
                 <a
                   href="https://qelemat.pages.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#09090B] hover:text-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-1 font-medium text-text hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
                 >
                   <span>qelemat.pages.dev</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -90,18 +161,18 @@ export default function ContactSection() {
                   href="https://benaber.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#09090B] hover:text-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-1 font-medium text-text hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
                 >
                   <span>Benaber.com</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://t.me/yabedebingo"
+                  href="https://t.me/yabede_bingo_bot"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#09090B] hover:text-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-1 font-medium text-text hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
                 >
-                  <span>@yabedebingo</span>
+                  <span>@yabede_bingo_bot</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
@@ -109,31 +180,34 @@ export default function ContactSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-6 sm:p-8">
+            <SpotlightCard className="rounded-3xl p-6 sm:p-8">
               {submitted ? (
                 <div className="py-6 space-y-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#2563EB] text-white flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-success-soft text-success flex items-center justify-center">
                     <Check className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[#09090B]">
+                  <h3 className="font-display text-2xl font-bold text-text">
                     Inquiry prepared for {PORTFOLIO_PROFILE.name}
                   </h3>
-                  <p className="text-sm text-[#52525B] leading-relaxed">
-                    Thank you, {name}. Your brief regarding <strong className="text-[#09090B]">{scope}</strong> is
-                    ready. You can also send this directly via your mail client below.
+                  <p className="text-sm text-text-muted leading-relaxed">
+                    Thank you, {name}. Your brief regarding{' '}
+                    <strong className="text-text">{scope}</strong> is ready.
+                    You can also send this directly via your mail client below.
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={`mailto:${PORTFOLIO_PROFILE.email}?subject=${encodeURIComponent(
-                        `Portfolio Inquiry: ${scope}`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${name}\nReply Email: ${email}\nScope: ${scope}\n\n${message}`
-                      )}`}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>Open in Mail App</span>
-                    </a>
+                    <Magnetic>
+                      <a
+                        href={`mailto:${PORTFOLIO_PROFILE.email}?subject=${encodeURIComponent(
+                          `Portfolio Inquiry: ${scope}`
+                        )}&body=${encodeURIComponent(
+                          `Name: ${name}\nReply Email: ${email}\nScope: ${scope}\n\n${message}`
+                        )}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-on-primary bg-brand-cta hover:brightness-110 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <Send className="w-4 h-4" />
+                        <span>Open in Mail App</span>
+                      </a>
+                    </Magnetic>
                     <button
                       type="button"
                       onClick={() => {
@@ -142,7 +216,7 @@ export default function ContactSection() {
                         setEmail('');
                         setMessage('');
                       }}
-                      className="px-4 py-2.5 text-sm font-medium text-[#09090B] hover:text-[#2563EB] transition-colors cursor-pointer"
+                      className="px-4 py-2.5 text-sm font-medium text-text hover:text-primary-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                     >
                       Send Another Note
                     </button>
@@ -152,7 +226,7 @@ export default function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#52525B]">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-text-muted">
                         Your Name
                       </label>
                       <input
@@ -161,12 +235,12 @@ export default function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Abebe Kebede"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E4E4E7] rounded-lg text-[#09090B] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 text-sm bg-surface-2/80 border border-border rounded-xl text-text placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/30 transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#52525B]">
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-text-muted">
                         Email Address
                       </label>
                       <input
@@ -175,20 +249,20 @@ export default function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E4E4E7] rounded-lg text-[#09090B] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 text-sm bg-surface-2/80 border border-border rounded-xl text-text placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/30 transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-scope" className="block text-xs font-medium text-[#52525B]">
+                    <label htmlFor="contact-scope" className="block text-xs font-medium text-text-muted">
                       Project Focus
                     </label>
                     <select
                       id="contact-scope"
                       value={scope}
                       onChange={(e) => setScope(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E4E4E7] rounded-lg text-[#09090B] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-surface-2 border border-border rounded-xl text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/30 transition-colors"
                     >
                       <option>Web or Mobile Application</option>
                       <option>Paint / Construction ERP &amp; Accounting (Jstock-style)</option>
@@ -199,7 +273,7 @@ export default function ContactSection() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-[#52525B]">
+                    <label htmlFor="contact-message" className="block text-xs font-medium text-text-muted">
                       Project Brief
                     </label>
                     <textarea
@@ -208,47 +282,52 @@ export default function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your goals, timeline, and platform requirements..."
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E4E4E7] rounded-lg text-[#09090B] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-surface-2/80 border border-border rounded-xl text-text placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/30 transition-colors"
                     />
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                    <p role="alert" className="text-xs font-medium text-danger">
                       {error}
                     </p>
                   )}
 
-                  <div className="pt-1 flex items-center justify-between gap-4">
-                    <span className="text-xs text-[#71717A]">
+                  <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+                    <span className="text-xs text-text-subtle">
                       Direct response via {PORTFOLIO_PROFILE.email}
                     </span>
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09090B] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Prepare Inquiry</span>
-                    </button>
+                    <Magnetic>
+                      <button
+                        type="submit"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-on-primary bg-brand-cta hover:brightness-110 rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span>Prepare Inquiry</span>
+                      </button>
+                    </Magnetic>
                   </div>
                 </form>
               )}
-            </div>
+            </SpotlightCard>
           </div>
-        </div>
+        </Reveal>
 
         {/* Quiet Copyright Footer */}
-        <div className="mt-16 pt-8 border-t border-[#E4E4E7] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-subtle">
           <p>
             &copy; {new Date().getFullYear()} {PORTFOLIO_PROFILE.name}. Computer Engineer &amp; Sales
-            Specialist.
+            Specialist. References available on request.
           </p>
           <div className="flex items-center gap-6">
-            <a href="#work" className="hover:text-[#09090B] transition-colors">
+            <a href="#about" className="hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+              About
+            </a>
+            <a href="#work" className="hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               Work
             </a>
-            <a href="#timeline" className="hover:text-[#09090B] transition-colors">
+            <a href="#timeline" className="hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               Timeline
             </a>
-            <a href="#automation" className="hover:text-[#09090B] transition-colors">
+            <a href="#automation" className="hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               AI Automation
             </a>
           </div>

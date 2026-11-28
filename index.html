@@ -6,12 +6,12 @@
     <title>Dawit Solomon — Computer Engineer &amp; Sales Specialist</title>
     <meta
       name="description"
-      content="Portfolio of Dawit Solomon: Computer Engineer and Sales Specialist building web platforms, Flutter ERP apps, architectural color tools, and local AI automation workflows."
+      content="Portfolio of Dawit Solomon (Addis Ababa, Ethiopia): Computer Engineer and Jotun Sales Specialist with 3+ years in paint retail &amp; project sales, software development at DAN Energy, cyber security training, Flutter ERP apps, Qelemat, and local AI automation."
     />
     <meta property="og:title" content="Dawit Solomon — Computer Engineer &amp; Sales Specialist" />
     <meta
       property="og:description"
-      content="Portfolio of Dawit Solomon: Computer Engineer and Sales Specialist building web platforms, Flutter ERP apps, architectural color tools, and local AI automation workflows."
+      content="Portfolio of Dawit Solomon (Addis Ababa, Ethiopia): Computer Engineer and Jotun Sales Specialist with 3+ years in paint retail &amp; project sales, software development at DAN Energy, cyber security training, Flutter ERP apps, Qelemat, and local AI automation."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -21,8 +21,22 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#2563EB] selection:text-white">
+  <body class="bg-canvas text-text antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

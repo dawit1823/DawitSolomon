@@ -5,7 +5,7 @@ const MARQUEE_PHRASES = [
   'Local AI Video & Research',
   'Company Monitor',
   'Benaber.com Coffee Exporters',
-  '@yabedebingo Mini App',
+  '@yabede_bingo_bot Mini App',
   'DAN Energy Security & Ekub',
 ];
 
@@ -15,13 +15,17 @@ export default function MarqueeDivider() {
   return (
     <div
       aria-hidden="true"
-      className="border-y border-[#E4E4E7] bg-[#FFFFFF] py-3.5 overflow-hidden select-none"
+      className="relative border-y border-border bg-surface/70 backdrop-blur-md py-3.5 overflow-hidden select-none theme-surface-transition"
     >
-      <div className="animate-marquee items-center gap-8 text-sm font-medium text-[#52525B]">
+      {/* Left & Right Gradient Edge Fades */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-canvas to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-canvas to-transparent" />
+
+      <div className="animate-marquee items-center gap-8 text-xs sm:text-sm font-mono font-medium text-text-subtle">
         {repeated.map((phrase, idx) => (
           <span key={`${phrase}-${idx}`} className="inline-flex items-center gap-8 whitespace-nowrap">
             <span>{phrase}</span>
-            <span className="text-[#2563EB]">·</span>
+            <span className="text-primary-hover">·</span>
           </span>
         ))}
       </div>
